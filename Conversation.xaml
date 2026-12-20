@@ -1,0 +1,76 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        Title="Arabic Live Translator" Background="#10131B" Foreground="#F4F6FF"
+        Width="1090" Height="710" MinWidth="800" MinHeight="575"
+        WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" FontSize="15">
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Background" Value="#2B3448"/>
+      <Setter Property="Foreground" Value="#F7FAFF"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Padding" Value="14,10"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border CornerRadius="10" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" Value=".84"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".47"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter Property="Opacity" Value=".67"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+  <DockPanel Margin="22">
+    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,20">
+      <Button Name="Language" DockPanel.Dock="Right" Padding="16,7"/>
+      <Border DockPanel.Dock="Left" Width="40" Height="40" Background="#285CDA" CornerRadius="12" Margin="0,0,12,0">
+        <TextBlock FontSize="26" FontWeight="Bold" Text="ع" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Border>
+      <TextBlock Name="Heading" FontWeight="SemiBold" FontSize="23" VerticalAlignment="Center"/>
+    </DockPanel>
+    <Border DockPanel.Dock="Right" Background="#1B202D" CornerRadius="18" Width="280" Padding="19" Margin="16,0,0,0">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Bottom">
+          <TextBlock Name="Status" Foreground="#A2DCCE" TextWrapping="Wrap" Margin="0,0,0,12"/>
+          <Button Name="Run" FontSize="17" Padding="10,14"/>
+          <UniformGrid Columns="2" Margin="0,10,0,0">
+            <Button Name="Pause" Margin="0,0,5,0"/>
+            <Button Name="Clear" Margin="5,0,0,0"/>
+          </UniformGrid>
+          <Button Name="Demo" Background="#222B3D" Margin="0,10,0,0"/>
+        </StackPanel>
+        <StackPanel>
+          <TextBlock Name="Direction" FontWeight="SemiBold" FontSize="18"/>
+          <Border Margin="0,12,0,22" Background="#111722" Padding="15" CornerRadius="10">
+            <TextBlock Text="English   →   العربية" FontSize="21" FlowDirection="LeftToRight" HorizontalAlignment="Center"/>
+          </Border>
+          <TextBlock Name="InputLabel" Foreground="#BCC7E0"/>
+          <ComboBox Name="Devices" Margin="0,7,0,19" Padding="6" DisplayMemberPath="Name" SelectedValuePath="Id" MaxDropDownHeight="240"/>
+          <TextBlock Name="SizeLabel" Foreground="#BCC7E0"/>
+          <Slider Name="Size" Minimum="23" Maximum="50" Value="34" Margin="0,9,0,18"/>
+          <CheckBox Name="Original" Foreground="#E9EFFF" IsChecked="True" VerticalContentAlignment="Center"/>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+    <Border Background="#191E2A" CornerRadius="18" Padding="20">
+      <DockPanel>
+        <TextBlock Name="Conversation" DockPanel.Dock="Top" FontWeight="SemiBold" FontSize="19" Margin="0,0,0,14"/>
+        <Grid>
+          <ScrollViewer Name="Scroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Name="Feed" Margin="0,0,8,0"/>
+          </ScrollViewer>
+          <StackPanel Name="Empty" VerticalAlignment="Center" Margin="20">
+            <Path Stroke="#749AFF" StrokeThickness="5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                  HorizontalAlignment="Center" Data="M0,22 L0,34 M13,10 L13,46 M26,18 L26,38 M39,0 L39,56 M52,10 L52,46 M65,20 L65,36 M78,14 L78,42 M91,23 L91,33"/>
+            <TextBlock Name="Hint" Foreground="#BBC9E1" TextAlignment="Center" TextWrapping="Wrap" FontSize="18" Margin="0,25,0,0"/>
+          </StackPanel>
+        </Grid>
+      </DockPanel>
+    </Border>
+  </DockPanel>
+</Window>
