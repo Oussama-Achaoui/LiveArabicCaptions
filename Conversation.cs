@@ -130,13 +130,25 @@ internal sealed class ConversationApp
         Find<TextBlock>("Status").Text = error ?? status;
     }
 
-    private void Connect()
+    private async void Connect()
     {
         var root = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
-        var python = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
-            @".cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe");
+        string python;
+        try {
+            python = await System.Threading.Tasks.Task.Run(() => PortableSetup.Prepare(message =>
+                window.Dispatcher.BeginInvoke(new Action(delegate {
+                    Find<TextBlock>("Status").Text = message;
+                }))));
+        } catch (Exception problem) {
+            if (closing) return;
+            state = State.Failed;
+            error = "Setup failed. " + problem.GetBaseException().Message + " Reopen to retry.";
+            Refresh();
+            return;
+        }
+        if (closing) return;
         var info = new ProcessStartInfo(python, "-I -B -u captions.py") {
-            WorkingDirectory = root, UseShellExecute = false, CreateNoWindow = true,
+            WorkingDirectory = PortableSetup.WorkingDirectory, UseShellExecute = false, CreateNoWindow = true,
             RedirectStandardInput = true, RedirectStandardOutput = true, RedirectStandardError = true
         };
         info.EnvironmentVariables["TEMP"] = info.EnvironmentVariables["TMP"] = Path.Combine(root, "temp");

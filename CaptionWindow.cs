@@ -165,17 +165,20 @@ internal sealed class CaptionWindow : Form
         parent.Controls.Add(button);
     }
 
-    private void StartEngine()
+    private async void StartEngine()
     {
         var root = Path.GetDirectoryName(typeof(CaptionWindow).Assembly.Location);
-        var python = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
-            @".cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe");
-        if (!File.Exists(python)) {
-            status.Text = "The existing Python 3.12 runtime could not be found.";
+        string python;
+        try {
+            python = await System.Threading.Tasks.Task.Run(() => PortableSetup.Prepare(message =>
+                OnUi(delegate { status.Text = message; })));
+        } catch (Exception problem) {
+            if (!closing) status.Text = "Setup failed. " + problem.GetBaseException().Message + " Reopen to retry.";
             return;
         }
-        var info = new ProcessStartInfo(python, "-I -B -u \"" + Path.Combine(root, "captions.py") + "\"") {
-            WorkingDirectory = root, UseShellExecute = false, CreateNoWindow = true,
+        if (closing) return;
+        var info = new ProcessStartInfo(python, "-I -B -u captions.py") {
+            WorkingDirectory = PortableSetup.WorkingDirectory, UseShellExecute = false, CreateNoWindow = true,
             RedirectStandardInput = true, RedirectStandardOutput = true, RedirectStandardError = true,
             StandardOutputEncoding = Encoding.UTF8, StandardErrorEncoding = Encoding.UTF8
         };

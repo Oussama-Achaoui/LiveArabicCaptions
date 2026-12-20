@@ -1,0 +1,13 @@
+/.runtime/
+/AI-Live-Translator/
+/cache/
+/dependencies/
+/downloads/*
+!/downloads/continuous-test.wav
+!/downloads/jfk.wav
+/models/
+/temp/
+/whisper/
+/whisper-nightly/
+/LiveArabicCaptions-Updated.exe
+__pycache__/

@@ -12,7 +12,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from captions import (AudioBuffer, CaptionSession, CaptionStream, ROOT, Whisper, after_boundary,
+from captions import (ASSETS, AudioBuffer, CaptionSession, CaptionStream, ROOT, Whisper, after_boundary,
                       microphone_list, np, sd, translator)
 from whisper_cpu import Word
 
@@ -212,7 +212,7 @@ def main():
     else:
         print("Microphone test unavailable: this session exposes no input devices.")
 
-    engine = Whisper(ROOT)
+    engine = Whisper(ASSETS)
     try:
         translate = translator()
         for filename in ("jfk.wav", "continuous-test.wav"):

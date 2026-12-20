@@ -12,18 +12,20 @@ from collections import deque
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+PORTABLE = ROOT / ".runtime" / "v1"
+ASSETS = PORTABLE if Path(sys.executable).parent == PORTABLE / "python" else ROOT
 (ROOT / "temp").mkdir(exist_ok=True)
 for name, relative in {
     "TEMP": "temp", "TMP": "temp", "TMPDIR": "temp",
     "XDG_DATA_HOME": "cache/data", "XDG_CONFIG_HOME": "cache/config",
-    "XDG_CACHE_HOME": "cache", "ARGOS_PACKAGES_DIR": "models/argos",
+    "XDG_CACHE_HOME": "cache", "ARGOS_PACKAGES_DIR": ASSETS / "models" / "argos",
     "TORCH_HOME": "cache/torch",
 }.items():
     os.environ[name] = str(ROOT / relative)
 os.environ.update(ARGOS_CHUNK_TYPE="NONE", ARGOS_MODEL_PROVIDER="OPENNMT", ARGOS_DEV_MODE="0",
                   ARGOS_DEVICE_TYPE="cpu", ARGOS_DEBUG="0",
                   ARGOS_INTER_THREADS="1", ARGOS_INTRA_THREADS="2")
-sys.path[:0] = [str(ROOT), str(ROOT / "dependencies")]
+sys.path[:0] = [str(ROOT), str(ASSETS / "dependencies")]
 
 
 def deny_network(event, _args):
@@ -195,7 +197,7 @@ def translator():
     from argostranslate.package import Package
     from argostranslate.translate import Language, PackageTranslation
 
-    model = ROOT / "models" / "argos" / "en_ar"
+    model = ASSETS / "models" / "argos" / "en_ar"
     if not (model / "metadata.json").is_file():
         raise RuntimeError("The English-to-Arabic Argos model is missing.")
     package = Package(model)
@@ -245,7 +247,7 @@ class CaptionSession:
             # WASAPI needs a COM apartment on the thread that opens the device.
             ctypes.OleDLL("ole32").CoInitializeEx(None, 0)
             com_initialized = True
-            whisper = Whisper(ROOT)
+            whisper = Whisper(ASSETS)
             translation = translator()
             if self.stop_flag.is_set():
                 return
